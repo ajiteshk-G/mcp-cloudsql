@@ -1,0 +1,26 @@
+sources:
+    my-cloud-sql-source:
+        kind: cloud-sql-postgres
+        project: mb-poc-352009
+        region: us-central1
+        instance: losagent
+        database: postgres
+        user: postgres
+        #password: 
+        # ipType: "private"
+
+
+tools:
+  get-applications-by-location:
+    kind: postgres-sql
+    source: my-cloud-sql-source
+    description: "Get a list of the  loan applications pending for underwriting by city."
+    parameters:
+      - name: city
+        type: string
+        description: "The name of City"
+    statement: SELECT "Application_Id","LoanType","Email","Phone","City" FROM "applications" WHERE city ILIKE '%' || $1 || '%' ORDER BY "created_at" DESC LIMIT 5;
+
+toolsets:
+   my_first_toolset:
+     - get-applications-by-location
